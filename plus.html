@@ -1,3 +1,5 @@
+17266 /root/workdir/mnt/plus.html
+---
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -69,7 +71,7 @@ body{font-family:system-ui,-apple-system,sans-serif;background:#f7f1e6;color:#3e
 .btn-green:hover{opacity:.88}
 .btn-outline{display:block;width:100%;background:transparent;color:#7e9c6f;border:2px solid #7e9c6f;border-radius:10px;padding:11px;font-size:.95rem;font-weight:700;text-align:center;text-decoration:none;transition:all .15s}
 .btn-outline:hover{background:#7e9c6f;color:#fff}
-.btn-gift{display:inline-block;background:#c4704b;color:#fff;border-radius:12px;padding:13px 28px;font-size:.95rem;font-weight:700;text-decoration:none;transition:opacity .15s}
+.btn-gift{display:inline-block;background:#c4704b;color:#fff;border-radius:12px;padding:16px 36px;font-size:1.05rem;font-weight:700;text-decoration:none;transition:opacity .15s}
 .btn-gift:hover{opacity:.88}
 section{padding:44px 0}
 section+section{border-top:1px solid #ede7d9}
@@ -103,26 +105,39 @@ section+section{border-top:1px solid #ede7d9}
 .plan ul{list-style:none;margin-bottom:20px}
 .plan ul li{padding:4px 0;font-size:.88rem}
 .trial-note{text-align:center;font-size:.82rem;color:#94897a;margin:16px 0 0}
-.gift-box{background:#fffdf8;border-radius:18px;padding:30px 24px;text-align:center;max-width:520px;margin:0 auto;box-shadow:0 2px 14px rgba(0,0,0,.08)}
-.gift-box .gi{font-size:2.2rem;margin-bottom:14px}
-.gift-box h3{font-size:1.15rem;font-weight:700;margin-bottom:10px}
-.gift-box p{font-size:.88rem;color:#94897a;line-height:1.65;margin-bottom:22px}
+
+/* ── Geschenk-Section ── */
+.gift-section{background:#c4704b;padding:52px 20px;text-align:center}
+.gift-section .g-emoji{font-size:3rem;margin-bottom:16px}
+.gift-section h2{font-size:1.6rem;font-weight:700;color:#fff;margin-bottom:8px;line-height:1.3}
+@media(max-width:480px){.gift-section h2{font-size:1.3rem}}
+.gift-section .g-sub{font-size:1.05rem;color:rgba(255,255,255,.85);margin-bottom:28px;font-style:italic}
+.gift-section .g-desc{font-size:.9rem;color:rgba(255,255,255,.8);max-width:480px;margin:0 auto 28px;line-height:1.65}
+.btn-gift-white{display:inline-block;background:#fff;color:#c4704b;border-radius:12px;padding:16px 36px;font-size:1.05rem;font-weight:700;text-decoration:none;transition:opacity .15s}
+.btn-gift-white:hover{opacity:.9}
+
+/* ── FAQ ── */
 .faq{display:flex;flex-direction:column;gap:8px;max-width:660px;margin:0 auto}
 .faq details{background:#fffdf8;border-radius:12px;padding:14px 18px;box-shadow:0 1px 6px rgba(0,0,0,.07)}
 .faq summary{font-weight:700;cursor:pointer;font-size:.92rem;list-style:none;padding-right:16px;position:relative}
 .faq summary::after{content:"›";position:absolute;right:0;color:#c4704b;font-size:1.1rem;line-height:1}
 .faq details[open] summary::after{content:"↓"}
 .faq details p{margin-top:10px;font-size:.88rem;color:#94897a;line-height:1.6}
+
+/* ── Final CTA ── */
 .final{background:#fffdf8;padding:52px 20px;text-align:center;border-top:1px solid #ede7d9}
 .final h2{font-size:1.5rem;margin-bottom:8px}
 .final p{font-size:.9rem;color:#94897a;margin-bottom:26px}
-footer{padding:24px 20px;text-align:center;font-size:.82rem;color:#94897a}
+
+/* ── Footer ── */
+footer{padding:16px 20px 28px;text-align:center;font-size:.82rem;color:#94897a}
 footer a{color:#94897a;text-decoration:none}
 footer a:hover{text-decoration:underline}
 </style>
 </head>
 <body>
 
+<!-- ══ HERO ══ -->
 <div class="hero">
   <div class="hero-badge">🎁 Weihnachtsgeschenk 2026</div>
   <h1>Weniger Kopf-Chaos.<br>Mehr Familienzeit.</h1>
@@ -137,6 +152,16 @@ footer a:hover{text-decoration:underline}
   <a class="btn-primary" href="/">14 Tage kostenlos testen →</a>
 </div>
 
+<!-- ══ GESCHENK (prominent, direkt nach Hero) ══ -->
+<div class="gift-section">
+  <div class="g-emoji">🎁</div>
+  <h2>Gibt es ein besseres Geschenk,<br>als entspannte Zeit mit den Liebsten?</h2>
+  <p class="g-sub">Verschenke mehr Zeit für die Familie!</p>
+  <p class="g-desc">Der Lifetime-Plan (89&thinsp;€) – einmal zahlen, für immer nutzen, kein Abo, kein Vertrag. Am einfachsten: App gemeinsam auf dem Handy der Person installieren und den Lifetime-Plan dort direkt buchen.</p>
+  <a class="btn-gift-white" href="https://buy.stripe.com/9B6eVd5Xn4Zf3Qy8EMdEs02">🎁 Jetzt verschenken – 89&thinsp;€ einmalig</a>
+</div>
+
+<!-- ══ FEATURES ══ -->
 <section>
   <div class="wrap">
     <div class="s-title">Was er euch täglich abnimmt</div>
@@ -166,6 +191,7 @@ footer a:hover{text-decoration:underline}
   </div>
 </section>
 
+<!-- ══ TRUST ══ -->
 <section>
   <div class="wrap">
     <div class="s-title">Eure Daten gehören euch</div>
@@ -179,6 +205,7 @@ footer a:hover{text-decoration:underline}
   </div>
 </section>
 
+<!-- ══ PLUS FEATURES ══ -->
 <section>
   <div class="wrap">
     <div class="s-title">Das steckt in Familien-Plus</div>
@@ -200,6 +227,7 @@ footer a:hover{text-decoration:underline}
   </div>
 </section>
 
+<!-- ══ PRICING ══ -->
 <section>
   <div class="wrap">
     <div class="s-title">Einfache Preise</div>
@@ -223,7 +251,7 @@ footer a:hover{text-decoration:underline}
         <div class="preis">49,90&thinsp;€<span> / Jahr</span></div>
         <div class="preis-note">≈ 14 Cent pro Tag</div>
         <ul>
-          - <li>✔ Familien-Sync (bis zu 4 Geräte)</li>
+          <li>✔ Familien-Sync (bis zu 4 Geräte)</li>
           <li>✔ KI-Wochenplanung</li>
           <li>✔ Push-Erinnerungen</li>
           <li>✔ 2 Monate gratis vs. monatlich</li>
@@ -247,17 +275,7 @@ footer a:hover{text-decoration:underline}
   </div>
 </section>
 
-<section>
-  <div class="wrap">
-    <div class="gift-box">
-      <div class="gi">🎁</div>
-      <h3>Als Weihnachtsgeschenk</h3>
-      <p>Der Lifetime-Plan (89&thinsp;€) ist das entspannteste Geschenk für Eltern: einmal zahlen, für immer nutzen, kein Abo, kein Vertrag. Am einfachsten: App gemeinsam auf dem Handy der Person installieren und den Lifetime-Plan dort direkt buchen.</p>
-      <a class="btn-gift" href="https://buy.stripe.com/9B6eVd5Xn4Zf3Qy8EMdEs02">🎁 Lifetime verschenken – 89&thinsp;€</a>
-    </div>
-  </div>
-</section>
-
+<!-- ══ FAQ ══ -->
 <section>
   <div class="wrap">
     <div class="s-title">Häufige Fragen</div>
@@ -286,12 +304,14 @@ footer a:hover{text-decoration:underline}
   </div>
 </section>
 
+<!-- ══ FINAL CTA ══ -->
 <div class="final">
   <h2>Bereit für weniger Kopf-Chaos?</h2>
   <p>14 Tage kostenlos – kein Konto, keine Kreditkarte, kein Risiko.</p>
   <a class="btn-primary" href="/">Jetzt kostenlos starten →</a>
 </div>
 
+<!-- ══ FOOTER ══ -->
 <footer>
   <a href="/">← Zurück zur App</a>
   &nbsp;·&nbsp;
