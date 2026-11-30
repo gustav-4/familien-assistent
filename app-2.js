@@ -2157,7 +2157,7 @@ function appBeenden() {
 // vollstaendig im Simulator testbar.
 // =====================================================
 const OB_FLAG = "ka_onboarding_fertig";
-const OB_SCHRITTE = 10;
+const OB_SCHRITTE = 13;
 let obOffen = false;
 let obIndex = 0;
 
@@ -2172,6 +2172,8 @@ const OB_SAG = [
     "Einkaufsliste und Fotos von Kassenbons. Kein Konto, kein Tracking, " +
     "keine Werbung.",
   "Technisch erzwungen: Die App darf nur mit ihrem eigenen Server sprechen.",
+  "Weihnachtsgeschenk 2026: Mit dem Lifetime-Plan für 89 Euro schenkst du " +
+    "dauerhaft mehr entspannte Familienzeit – einmal zahlen, für immer nutzen, kein Abo.",
   "Los geht's. Tippe auf Weiter, um die App einzurichten.",
   "Herzlich willkommen! Diese App nimmt eurem Familienalltag die " +
     "Denkarbeit ab: Ihr sprecht – sie plant, erinnert und denkt " +
@@ -2189,6 +2191,14 @@ const OB_SAG = [
     "App einfach ansprechen.",
   "Schritt 3: Aktiviert die Erinnerungen, damit ich euch auch bei " +
     "geschlossener App an Termine erinnern kann.",
+  "Schritt 4: Installiert die App auf dem Startbildschirm – ein " +
+    "Fingertipp, los gehts und eure Daten bleiben dauerhaft erhalten.",
+  "Und zum Schluss ganz ehrlich: Die App hilft nur, wenn ihr sie " +
+    "auch benutzt. Gebt euch ein paar Tage – dann wird es " +
+    "selbstverständlich, und es wird sich für euch lohnen! " +
+    "Und noch eine Bitte: Nutzt den Feedback-Knopf unten in der App " +
+    "für Wünsche und Probleme – ihr formt die App mit. " +
+    "Tippt jetzt auf: Los geht's.",
   "Schritt 4: Installiert die App auf dem Startbildschirm – ein " +
     "Fingertipp, und eure Daten bleiben dauerhaft erhalten.",
   "Und zum Schluss ganz ehrlich: Die App hilft nur, wenn ihr sie " +
