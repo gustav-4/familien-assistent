@@ -1,0 +1,283 @@
++   1 <!DOCTYPE html>
++   2 <html lang="de">
++   3 <head>
++   4 <meta charset="UTF-8">
++   5 <meta name="viewport" content="width=device-width, initial-scale=1">
++   6 <meta name="robots" content="noindex">
++   7 <title>Weihnachtsgeschenk – Familien-Assistent</title>
++   8 <style>
++   9   :root {
++  10     --accent: #c4704b;
++  11     --bg:     #f7f1e6;
++  12     --card:   #fffdf8;
++  13     --muted:  #8a7f6f;
++  14     --green:  #3a5c28;
++  15   }
++  16   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
++  17 
++  18   body {
++  19     font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
++  20     background: var(--bg);
++  21     color: #3a3630;
++  22     min-height: 100vh;
++  23   }
++  24 
++  25   /* ── Hero ── */
++  26   .hero {
++  27     background: linear-gradient(160deg, #1e3a12 0%, #2d5219 60%, #1e3a12 100%);
++  28     color: #fff;
++  29     padding: 2.5rem 1.5rem 3.5rem;
++  30     text-align: center;
++  31     position: relative;
++  32     overflow: hidden;
++  33   }
++  34   .hero::after {
++  35     content: "🌲 🌲 🌲 🌲 🌲 🌲 🌲 🌲";
++  36     position: absolute;
++  37     bottom: -4px; left: 0; right: 0;
++  38     font-size: 2rem;
++  39     letter-spacing: .4rem;
++  40     opacity: .35;
++  41     white-space: nowrap;
++  42     overflow: hidden;
++  43   }
++  44   .hero-deco   { font-size: 2.2rem; letter-spacing: .3em; margin-bottom: .6rem; }
++  45   .hero h1     { font-size: 1.75rem; font-weight: 800; line-height: 1.2; }
++  46   .hero .sub   { margin-top: .4rem; font-size: .95rem; opacity: .8; }
++  47 
++  48   /* ── Card ── */
++  49   .card {
++  50     max-width: 460px;
++  51     margin: 1.5rem auto 0;
++  52     padding: 1.8rem 1.5rem;
++  53     background: var(--card);
++  54     border-radius: 20px;
++  55     box-shadow: 0 4px 22px rgba(100,80,50,.13);
++  56   }
++  57   .card + .card { margin-top: 1rem; }
++  58 
++  59   /* ── Preis-Box ── */
++  60   .price-box {
++  61     text-align: center;
++  62     background: linear-gradient(135deg, #c4704b18, #c4704b08);
++  63     border: 2px solid #c4704b33;
++  64     border-radius: 14px;
++  65     padding: 1.2rem 1rem;
++  66     margin: 1.1rem 0;
++  67   }
++  68   .price     { font-size: 2.6rem; font-weight: 800; color: var(--accent); line-height: 1; }
++  69   .price-sub { font-size: .82rem; color: var(--muted); margin-top: .3rem; }
++  70 
++  71   /* ── Vorteile ── */
++  72   .benefits { list-style: none; margin: .8rem 0 1.2rem; }
++  73   .benefits li {
++  74     padding: .35rem 0 .35rem 1.6rem;
++  75     position: relative;
++  76     font-size: .95rem;
++  77     line-height: 1.4;
++  78   }
++  79   .benefits li::before {
++  80     content: "✓";
++  81     position: absolute; left: 0;
++  82     color: var(--green);
++  83     font-weight: 800;
++  84   }
++  85 
++  86   /* ── Buttons ── */
++  87   .btn-primary {
++  88     display: block;
++  89     width: 100%;
++  90     padding: 1rem;
++  91     background: var(--accent);
++  92     color: #fff;
++  93     font-size: 1.1rem;
++  94     font-weight: 700;
++  95     text-align: center;
++  96     text-decoration: none;
++  97     border: none;
++  98     border-radius: 14px;
++  99     cursor: pointer;
++ 100     box-shadow: 0 4px 16px rgba(196,112,75,.4);
++ 101     margin-bottom: .6rem;
++ 102   }
++ 103   .btn-copy {
++ 104     display: block;
++ 105     width: 100%;
++ 106     padding: .85rem;
++ 107     background: var(--green);
++ 108     color: #fff;
++ 109     font-size: 1rem;
++ 110     font-weight: 700;
++ 111     border: none;
++ 112     border-radius: 12px;
++ 113     cursor: pointer;
++ 114     margin-bottom: .5rem;
++ 115   }
++ 116   .secure {
++ 117     text-align: center;
++ 118     font-size: .78rem;
++ 119     color: var(--muted);
++ 120     line-height: 1.5;
++ 121   }
++ 122 
++ 123   /* ── Success-Ansicht ── */
++ 124   .success-box   { display: none; }
++ 125   .success-box.show { display: block; }
++ 126   .landing-box.hide { display: none; }
++ 127 
++ 128   .success-icon  { font-size: 2.8rem; text-align: center; margin-bottom: .5rem; }
++ 129   .success-box h2 { font-size: 1.3rem; text-align: center; margin-bottom: .3rem; }
++ 130   .success-box .lead { text-align: center; color: var(--muted); font-size: .92rem; }
++ 131 
++ 132   .code-wrap {
++ 133     margin: 1.1rem 0;
++ 134     background: #1e3a12;
++ 135     border-radius: 14px;
++ 136     padding: 1.1rem 1rem;
++ 137     text-align: center;
++ 138   }
++ 139   .code-label { font-size: .78rem; color: #a8c890; margin-bottom: .4rem; letter-spacing: .08em; }
++ 140   .code-text  {
++ 141     font-family: "Courier New", monospace;
++ 142     font-size: 1.55rem;
++ 143     font-weight: 700;
++ 144     color: #fff;
++ 145     letter-spacing: .12em;
++ 146     word-break: break-all;
++ 147   }
++ 148 
++ 149   .steps {
++ 150     background: #f0ede6;
++ 151     border-radius: 12px;
++ 152     padding: 1rem 1.1rem;
++ 153     margin: 1rem 0;
++ 154     font-size: .88rem;
++ 155     line-height: 1.75;
++ 156   }
++ 157   .steps b { color: #3a3630; }
++ 158 
++ 159   .warning {
++ 160     font-size: .78rem;
++ 161     color: var(--muted);
++ 162     text-align: center;
++ 163     margin-top: .6rem;
++ 164   }
++ 165 
++ 166   /* ── Footer ── */
++ 167   .footer-row {
++ 168     text-align: center;
++ 169     font-size: 1.3rem;
++ 170     margin: 1.5rem 0 .5rem;
++ 171     opacity: .45;
++ 172     letter-spacing: .3em;
++ 173   }
++ 174   .footer-links {
++ 175     text-align: center;
++ 176     font-size: .78rem;
++ 177     color: var(--muted);
++ 178     padding-bottom: 2rem;
++ 179   }
++ 180   .footer-links a { color: var(--muted); }
++ 181 </style>
++ 182 </head>
++ 183 <body>
++ 184 
++ 185 <!-- Hero -->
++ 186 <div class="hero">
++ 187   <div class="hero-deco">🌿 🕯️ 🌿</div>
++ 188   <h1>🎁 Weihnachtsgeschenk 2026</h1>
++ 189   <p class="sub">Familien-Assistent · Lifetime-Plan · einmalig 89 €</p>
++ 190 </div>
++ 191 
++ 192 <!-- ══ LANDING (Kaufseite) ══ -->
++ 193 <div class="landing-box" id="landing">
++ 194   <div class="card">
++ 195     <h2 style="font-size:1.15rem;margin-bottom:.25rem">Dauerhaft mehr entspannte Familienzeit</h2>
++ 196     <p style="color:var(--muted);font-size:.88rem">Einmalig zahlen – für immer nutzen, kein Abo, kein Vertrag.</p>
++ 197 
++ 198     <div class="price-box">
++ 199       <div class="price">89 €</div>
++ 200       <div class="price-sub">Einmalzahlung · lebenslange Lizenz · inkl. aller Updates</div>
++ 201     </div>
++ 202 
++ 203     <ul class="benefits">
++ 204       <li>Unbegrenzte KI-Rezepte &amp; automatische Allergie-Prüfung</li>
++ 205       <li>Sprachsteuerung &amp; freihändiges Kochen</li>
++ 206       <li>Familien-Sync über alle Geräte</li>
++ 207       <li>Push-Erinnerungen für Termine, auch bei geschlossener App</li>
++ 208       <li>Alle zukünftigen Updates inklusive</li>
++ 209       <li>Kein Konto, keine Werbung, kein Tracking</li>
++ 210     </ul>
++ 211 
++ 212     <a href="https://buy.stripe.com/GIFT_LINK_HIER_EINTRAGEN" class="btn-primary" id="buyBtn">
++ 213       🎁 Jetzt verschenken – 89 €
++ 214     </a>
++ 215     <p class="secure">🔒 Sichere Zahlung via Stripe<br>
++ 216     Nach dem Kauf erhältst du sofort deinen persönlichen Geschenk-Code</p>
++ 217   </div>
++ 218 
++ 219   <div class="footer-row">🌲 ⭐ 🌲</div>
++ 220   <div class="footer-links">
++ 221     <a href="/">Zurück zur App</a> &nbsp;·&nbsp;
++ 222     <a href="/plus.html">Alle Plus-Optionen</a> &nbsp;·&nbsp;
++ 223     <a href="/impressum.html">Impressum</a>
++ 224   </div>
++ 225 </div>
++ 226 
++ 227 <!-- ══ SUCCESS (nach Zahlung) ══ -->
++ 228 <div class="success-box card" id="success">
++ 229   <div class="success-icon">🎉</div>
++ 230   <h2>Vielen Dank für dein Geschenk!</h2>
++ 231   <p class="lead">Dein persönlicher Geschenk-Code:</p>
++ 232 
++ 233   <div class="code-wrap">
++ 234     <div class="code-label">EINMAL-CODE · NUR FÜR EINE PERSON</div>
++ 235     <div class="code-text" id="giftCode">Wird geladen …</div>
++ 236   </div>
++ 237 
++ 238   <button class="btn-copy" id="copyBtn" onclick="copyCode()">📋 Code kopieren</button>
++ 239 
++ 240   <div class="steps">
++ 241     <b>So löst der Beschenkte den Code ein:</b><br>
++ 242     1. App öffnen → <strong>familienassistent.net</strong><br>
++ 243     2. Unten auf <strong>⚙ Einstellungen</strong> tippen<br>
++ 244     3. Feld „Lizenzcode eingeben" antippen<br>
++ 245     4. Diesen Code eingeben → <strong>Lifetime-Lizenz aktiv ✅</strong>
++ 246   </div>
++ 247 
++ 248   <p class="warning">⚠️ Speichere diesen Code sicher – er wird nur einmal angezeigt und gilt für genau eine Person.</p>
++ 249 </div>
++ 250 
++ 251 <script>
++ 252 (async function () {
++ 253   const params    = new URLSearchParams(location.search);
++ 254   const sessionId = params.get('session_id');
++ 255   if (!sessionId) return;
++ 256 
++ 257   // Success-Ansicht einblenden
++ 258   document.getElementById('landing').classList.add('hide');
++ 259   const successEl = document.getElementById('success');
++ 260   successEl.classList.add('show');
++ 261 
++ 262   try {
++ 263     const res  = await fetch('/.netlify/functions/lizenz?gift_session='
++ 264                              + encodeURIComponent(sessionId));
++ 265     const data = await res.json();
++ 266     document.getElementById('giftCode').textContent =
++ 267       data.code || 'Fehler – bitte Support kontaktieren: info@gustav-4.de';
++ 268   } catch (e) {
++ 269     document.getElementById('giftCode').textContent = 'Verbindungsfehler – bitte Seite neu laden';
++ 270   }
++ 271 })();
++ 272 
++ 273 function copyCode() {
++ 274   const code = document.getElementById('giftCode').textContent;
++ 275   navigator.clipboard.writeText(code).then(() => {
++ 276     const btn = document.getElementById('copyBtn');
++ 277     btn.textContent = '✅ Kopiert!';
++ 278     setTimeout(() => { btn.textContent = '📋 Code kopieren'; }, 2500);
++ 279   });
++ 280 }
++ 281 </script>
++ 282 </body>
++ 283 </html>
