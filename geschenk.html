@@ -235,7 +235,7 @@
 + 235     <div class="code-text" id="giftCode">Wird geladen …</div>
 + 236   </div>
 + 237 
-+ 238   <button class="btn-copy" id="copyBtn" onclick="copyCode()">📋 Code kopieren</button>
++ 238   <button class="btn-copy" id="copyBtn">📋 Code kopieren</button>
 + 239 
 + 240   <div class="steps">
 + 241     <b>So löst der Beschenkte den Code ein:</b><br>
@@ -248,36 +248,6 @@
 + 248   <p class="warning">⚠️ Speichere diesen Code sicher – er wird nur einmal angezeigt und gilt für genau eine Person.</p>
 + 249 </div>
 + 250 
-+ 251 <script>
-+ 252 (async function () {
-+ 253   const params    = new URLSearchParams(location.search);
-+ 254   const sessionId = params.get('session_id');
-+ 255   if (!sessionId) return;
-+ 256 
-+ 257   // Success-Ansicht einblenden
-+ 258   document.getElementById('landing').classList.add('hide');
-+ 259   const successEl = document.getElementById('success');
-+ 260   successEl.classList.add('show');
-+ 261 
-+ 262   try {
-+ 263     const res  = await fetch('/.netlify/functions/lizenz?gift_session='
-+ 264                              + encodeURIComponent(sessionId));
-+ 265     const data = await res.json();
-+ 266     document.getElementById('giftCode').textContent =
-+ 267       data.code || 'Fehler – bitte Support kontaktieren: info@gustav-4.de';
-+ 268   } catch (e) {
-+ 269     document.getElementById('giftCode').textContent = 'Verbindungsfehler – bitte Seite neu laden';
-+ 270   }
-+ 271 })();
-+ 272 
-+ 273 function copyCode() {
-+ 274   const code = document.getElementById('giftCode').textContent;
-+ 275   navigator.clipboard.writeText(code).then(() => {
-+ 276     const btn = document.getElementById('copyBtn');
-+ 277     btn.textContent = '✅ Kopiert!';
-+ 278     setTimeout(() => { btn.textContent = '📋 Code kopieren'; }, 2500);
-+ 279   });
-+ 280 }
-+ 281 </script>
++ 251 <script src="/geschenk.js" defer></script>
 + 282 </body>
 + 283 </html>
