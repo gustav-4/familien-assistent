@@ -2172,8 +2172,8 @@ const OB_SAG = [
     "Einkaufsliste und Fotos von Kassenbons. Kein Konto, kein Tracking, " +
     "keine Werbung.",
   "Technisch erzwungen: Die App darf nur mit ihrem eigenen Server sprechen.",
-  "Weihnachtsgeschenk 2026: Für 89 Euro schenkst du dauerhaft mehr entspannte Familienzeit – einmal zahlen, für immer nutzen, kein Abo.",
   "Los geht's. Tippe auf Weiter, um die App einzurichten.",
+  "Weihnachtsgeschenk 2026: Für 89 Euro schenkst du dauerhaft mehr entspannte Familienzeit – einmal zahlen, für immer nutzen, kein Abo.",
   "Herzlich willkommen! Diese App nimmt eurem Familienalltag die " +
     "Denkarbeit ab: Ihr sprecht – sie plant, erinnert und denkt " +
     "Allergien mit. Wichtig: Alle Familiendaten bleiben nur auf " +
@@ -2220,7 +2220,7 @@ function obZeige() {
   const weiter = document.getElementById("obWeiterBtn");
   if (weiter) weiter.textContent =
     obIndex === OB_SCHRITTE - 1 ? "🚀 Los geht's!" :
-    obIndex === 4 ? "Jetzt einrichten ›" : "Weiter ›";
+    obIndex === 3 ? "Jetzt einrichten ›" : "Weiter ›";
   if (obOffen) {
     // Kompletten sichtbaren Seitentext vorlesen (Wunsch: nicht nur
     // Zusammenfassung). Knoepfe/Navigation bleiben stumm.
