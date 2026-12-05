@@ -1,12 +1,28 @@
 {
-  "zeitpunkt": "2026-11-19T17:41:43.519Z",
-  "version": "FUSION55",
-  "gesamt": 369,
-  "bestanden": 369,
-  "fehlgeschlagen": 0,
+  "zeitpunkt": "2026-12-05T08:39:14.210Z",
+  "version": "FUSION56",
+  "gesamt": 385,
+  "bestanden": 382,
+  "fehlgeschlagen": 3,
   "selbstheilung": {
     "geschlosseneAttrappenLuecken": [],
     "hinweis": "Keine Attrappen-Luecken."
   },
-  "fehler": []
+  "fehler": [
+    {
+      "name": "RT3-01 personenAequivalent(null) stuerzt nicht ab",
+      "bestanden": false,
+      "fehlertext": ""
+    },
+    {
+      "name": "RT3-03 Zutat ohne Einheit erzeugt KEIN doppeltes Leerzeichen",
+      "bestanden": false,
+      "fehlertext": ""
+    },
+    {
+      "name": "RT3-05 Gestapelte Floskeln 'noch bitte' werden vollstaendig entfernt",
+      "bestanden": false,
+      "fehlertext": ""
+    }
+  ]
 }

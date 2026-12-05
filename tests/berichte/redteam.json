@@ -1,9 +1,25 @@
 {
-  "zeitpunkt": "2026-11-20T08:29:59.761Z",
-  "modell": "claude-sonnet-4-6",
-  "erzeugteTestfaelle": 8,
-  "bestanden": 377,
-  "verdachtsfaelle": [],
+  "zeitpunkt": "2026-12-05T08:39:14.218Z",
+  "modell": "claude-fable-5 + claude-sonnet-4-6",
+  "erzeugteTestfaelle": 16,
+  "bestanden": 382,
+  "verdachtsfaelle": [
+    {
+      "name": "RT3-01 personenAequivalent(null) stuerzt nicht ab",
+      "bestanden": false,
+      "fehlertext": ""
+    },
+    {
+      "name": "RT3-03 Zutat ohne Einheit erzeugt KEIN doppeltes Leerzeichen",
+      "bestanden": false,
+      "fehlertext": ""
+    },
+    {
+      "name": "RT3-05 Gestapelte Floskeln 'noch bitte' werden vollstaendig entfernt",
+      "bestanden": false,
+      "fehlertext": ""
+    }
+  ],
   "bestandsfehler": [],
   "stoerung": ""
 }
