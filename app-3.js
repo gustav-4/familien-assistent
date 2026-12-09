@@ -1,4 +1,4 @@
-// =====================================================
+﻿// =====================================================
 // TERMIN-MODUL (Phase 1)
 // =====================================================
 "use strict";
@@ -740,7 +740,7 @@ function terminDialogNext(state, ev) {
         return { state: s, aktion: "formular",
           sage: terminZusammenfassung(s.termin, false) };
       }
-      s.phase = "frage_wegzeit";
+      s.phase = "frage_wegzeit"; s.wdh = 0;
       return { state: s, sage: "Plant ihr Anfahrtszeit ein? " +
         "Sag die Minuten, oder: keine." };
     }
@@ -753,7 +753,7 @@ function terminDialogNext(state, ev) {
         return { state: s, aktion: "formular",
           sage: terminZusammenfassung(s.termin, true) };
       }
-      s.phase = "frage_wegzeit";
+      s.phase = "frage_wegzeit"; s.wdh = 0;
       return { state: s, sage: "Wie lange dauert die Anfahrt? Sag die Minuten." };
     }
     s.wdh = (s.wdh || 0) + 1;
