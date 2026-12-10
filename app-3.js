@@ -1,4 +1,4 @@
-﻿// =====================================================
+// =====================================================
 // TERMIN-MODUL (Phase 1)
 // =====================================================
 "use strict";
@@ -986,7 +986,15 @@ function scanStarten(inputId) {
   const el = document.getElementById(inputId);
   if (!el) return;
   el.value = "";
+  const hatHidden = el.classList.contains("hidden");
+  if (hatHidden) {
+    el.classList.remove("hidden");
+    el.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;overflow:hidden;";
+  }
   el.click();
+  if (hatHidden) {
+    requestAnimationFrame(() => { el.classList.add("hidden"); el.style.cssText = ""; });
+  }
 }
 function scanStatusText(status, anteil) {
   const s = String(status || "");
