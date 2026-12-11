@@ -167,14 +167,24 @@ async function vorbereiten(datei) {
   c.width = Math.round(bild.width * f);
   c.height = Math.round(bild.height * f);
   const ctx = c.getContext("2d", { willReadFrequently: true });
+  // 1. Leichter Rauschfilter vor Kontrasterh?hung
+  ctx.filter = "blur(0.5px)";
   ctx.drawImage(bild, 0, 0, c.width, c.height);
+  ctx.filter = "none";
   if (bild.close) bild.close();
+  // 2. Graustufen + adaptive Histogramm-Streckung auf 0–255
   const d = ctx.getImageData(0, 0, c.width, c.height);
   const p = d.data;
+  let mn = 255, mx = 0;
   for (let i = 0; i < p.length; i += 4) {
     const g = 0.299 * p[i] + 0.587 * p[i + 1] + 0.114 * p[i + 2];
-    // leichte Kontrastspreizung um die Mitte – hilft bei Thermopapier
-    const k = Math.max(0, Math.min(255, (g - 128) * 1.35 + 128));
+    if (g < mn) mn = g; if (g > mx) mx = g;
+  }
+  const bereich = mx - mn || 1;
+  for (let i = 0; i < p.length; i += 4) {
+    const g = 0.299 * p[i] + 0.587 * p[i + 1] + 0.114 * p[i + 2];
+    const s = ((g - mn) / bereich) * 255;
+    const k = Math.max(0, Math.min(255, (s - 128) * 1.4 + 128));
     p[i] = p[i + 1] = p[i + 2] = k;
   }
   ctx.putImageData(d, 0, 0);
