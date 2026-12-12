@@ -1,8 +1,8 @@
-# ARBEITSGRUNDLAGE – Familien-Assistent FUSION30
+# ARBEITSGRUNDLAGE – Familien-Assistent FUSION56
 
 Maschinell aus dem Code extrahiert (nicht aus Erinnerung). Zweck: Bei
 jeder künftigen Reparatur sofort wissen, WAS wo liegt, ohne zu suchen.
-Stand: FUSION30 / sw `app-fusion30`, index.html siehe Systemkarte.
+Stand: FUSION56 / sw `app-fusion56`, index.html siehe Systemkarte.
 205.241 Bytes, BOM entfernt, alle 25 Textdateien valides UTF-8.
 
 ---
@@ -32,92 +32,92 @@ Stand: FUSION30 / sw `app-fusion30`, index.html siehe Systemkarte.
 ## 2. Frontend-Funktionen nach Domäne (Zeile @ FUSION15B)
 
 **Sprachausgabe / Stimme**
-`ttsSaeubern`1504 (Emoji+Klammer-Filter) · `speakChunks`1527 ·
-`speak`1739 (zentraler Eingang; Reihenfolge: Sprechblase original →
-säubern → Stimme/Klangfarbe → Chunks) · `gvSprechblase`1546 ·
-`stimmenLaden`1625 · `stimmeAktuelle`1701 · `stimmenAuswahlFuellen`1708 ·
-`stimmeGewaehlt`1727 · `stimmeProbe`1733 · `klangAktuell`1673 ·
-`klangGewaehlt`1678 · `klangAuswahlFuellen`1685 ·
-`muteMic`1477 / `unmuteMic`1486 (Mikro-Exklusivität, 12-s-Notaus)
+`ttsSaeubern`2042 (Emoji+Klammer-Filter) · `speakChunks`2068 ·
+`speak`2280 (zentraler Eingang; Reihenfolge: Sprechblase original →
+säubern → Stimme/Klangfarbe → Chunks) · `gvSprechblase`2087 ·
+`stimmenLaden`2166 · `stimmeAktuelle`2242 · `stimmenAuswahlFuellen`2249 ·
+`stimmeGewaehlt`2268 · `stimmeProbe`2274 · `klangAktuell`2214 ·
+`klangGewaehlt`2219 · `klangAuswahlFuellen`2226 ·
+`muteMic`2015 / `unmuteMic`2024 (Mikro-Exklusivität, 12-s-Notaus)
 
 **Spracherkennung / Router**
-`GlobalVoice`1875 · `gvStart`1939 · `gvStopp`2057 · `gvToggle`2065 ·
-`gvNeustart`1931 · `gvAutoStart`2087 · `gvChip`1894 ·
-`erkenneKommando`2152 (**alle Befehle**, siehe §4) ·
-`istUeberspringen`2115 · `gvRoute`2305 (Ausführung) · `gvOneShot`2988 ·
-`initRecognition`2992 · `GV_RUHE_MS`1881 (20 s Stille → Pause)
+`GlobalVoice`2416 · `gvStart`2585 · `gvStopp`2703 · `gvToggle`2711 ·
+`gvNeustart`2478 · `gvAutoStart`2733 · `gvChip`2435 ·
+`erkenneKommando`2850 (**alle Befehle**, siehe §4) ·
+`istUeberspringen`2762 · `gvRoute`3031 (Ausführung) · `gvOneShot`3833 ·
+`initRecognition`3837 · `GV_RUHE_MS`2422 (20 s Stille → Pause)
 
 **Rezepte / Kochen**
-`RECIPES`934 (Standard-Rezepte) · `dietPasses`1339 / `requiredDiets`1313 /
-`satisfiesDiet`1328 (Ernährungsform-Logik) · `styleScore`1357 ·
-`renderRecipes`3329 · `selectedIntolerances`3250 · `setTimeGroup`3263 ·
-`rechercheRezept`3878 (KI-Aufruf + 429/504-Behandlung) ·
-`fehlermeldungRecherche`3285 · `rezeptVorstellen`3313 /
-`rezeptVorstellungsText`3298 · `startCooking`3636 · `showStep`3691 /
-`renderStep`3677 · `zutatenImSchritt`3661 · `startTimer`3728 ·
-`confirmStep`3810 · `repeatStep`3832 · `armReminder`3796 ·
-`flashStep`4018 · `clearTimers`4026 · Favoriten: `loadFavs`3078,
-`saveFavs`3084, `addFavorite`3089, `renderFavoriten`3108
+`RECIPES`1425 (Standard-Rezepte) · `dietPasses`1830 / `requiredDiets`1804 /
+`satisfiesDiet`1819 (Ernährungsform-Logik) · `styleScore`1848 ·
+`renderRecipes`4197 · `selectedIntolerances`4107 · `setTimeGroup`4120 ·
+`rechercheRezept`4782 (KI-Aufruf + 429/504-Behandlung) ·
+`fehlermeldungRecherche`4142 · `rezeptVorstellen`4170 /
+`rezeptVorstellungsText`4155 · `startCooking`4537 · `showStep`4592 /
+`renderStep`4578 · `zutatenImSchritt`4562 · `startTimer`4629 ·
+`confirmStep`4711 · `repeatStep`4734 · `armReminder`4697 ·
+`flashStep`4923 · `clearTimers`4931 · Favoriten: `loadFavs`3932,
+`saveFavs`3941, `addFavorite`3946, `renderFavoriten`3965
 
 **Mengen-Kontinuität (FUSION15, kritisch)**
-`portionFactor`4346 → `skaliereRezept`3456 schreibt das Rezept **einmal
+`portionFactor`5358 → `skaliereRezept`4327 schreibt das Rezept **einmal
 bei der Auswahl** fest (inkl. Zahlen in Schritt-Prosa via
-`smartMenge`3435 + `zahlVarianten`3441) → alle Anzeigen rechnen danach
+`smartMenge`4306 + `zahlVarianten`4312) → alle Anzeigen rechnen danach
 mit Faktor 1 (Wächter `_skaliert`). Formatierung überall:
-`smartQty`3487 (Rundung: g/ml 25er bzw. 50er ab 500; Liter .25;
+`smartQty`4380 (Rundung: g/ml 25er bzw. 50er ab 500; Liter .25;
 EL/TL .5; Stück ganzzahlig).
 
 **Einkauf / Verbrauch**
-`buildShoppingList`3523 · `readShoppingList`3550 ·
-`leereEinkaufsliste`3569 (+Knopf/Voice-Varianten 2926/2929) ·
-`parseArtikelListe`2212 · `einkaufHinzufuegen`2227 ·
-`VERBRAUCH`5232 · `vState`5299 · `vbSave`5331 · `renderVerbrauch`5380 ·
-`vbRate`5301 · `vbReichtNochTage`5326 · `vbGekauft`5353 ·
-Einkaufs-Modus: `vbVoiceCheckoffStart`5560 / `vbVoiceCheckoffStop`5608 / `vbVoiceCheckoffToggle`5622,
-`vbVoiceHandle`5532, `vbMatchScore`5504
+`buildShoppingList`4423 · `readShoppingList`4450 ·
+`leereEinkaufsliste`4469 (+Knopf/Voice-Varianten 2926/2929) ·
+`parseArtikelListe`2924 · `einkaufHinzufuegen`2939 ·
+`VERBRAUCH`6988 · `vState`7055 · `vbSave`7089 · `renderVerbrauch`7150 ·
+`vbRate`7057 · `vbReichtNochTage`7082 · `vbGekauft`7135 ·
+Einkaufs-Modus: `vbVoiceCheckoffStart`7330 / `vbVoiceCheckoffStop`7378 / `vbVoiceCheckoffToggle`7392,
+`vbVoiceHandle`7302, `vbMatchScore`7274
 
 **Familie / Termine**
-`mitglieder`4053 · `addMember`4354 · `renderMembers`4374 ·
-`personenAequivalent`4327 · `summePE`4341 ·
-`termine`4055 · `tLoad`4060 · `tSaveAll`4064 (**+ syncGeplant**) ·
-`formularTermin`4863 · `saveTermin`4882 · `findeKollisionen`4828 ·
-`terminDialogNext`4573 (Zustandsautomat) · `startTerminDialog`4743 ·
-`parseServer`4748 · `findeMitglied`4520 / `findeMitgliedImSatz`4547 ·
-`editierDistanz`4508 · `renderMatrix`4959 · `wocheWechseln`4946 ·
-`montagVon`4950 / `isoTag`4957 · `renderTerminListe`5031 ·
-`checkErinnerungen`5073 · `zeigeErinnerung`5095 · `reminderOk`5123 ·
-`routinen`4054 · `addRoutine`4914 · `renderRoutinen`4928
+`mitglieder`4965 · `addMember`5366 · `renderMembers`5386 ·
+`personenAequivalent`5339 · `summePE`5353 ·
+`termine`4967 · `tLoad`4972 · `tSaveAll`5073 (**+ syncGeplant**) ·
+`formularTermin`5878 · `saveTermin`5897 · `findeKollisionen`5843 ·
+`terminDialogNext`5585 (Zustandsautomat) · `startTerminDialog`5771 ·
+`parseServer`4748 · `findeMitglied`5532 / `findeMitgliedImSatz`5559 ·
+`editierDistanz`5520 · `renderMatrix`6281 · `wocheWechseln`6263 ·
+`montagVon`6267 / `isoTag`6276 · `renderTerminListe`6353 ·
+`checkErinnerungen`6395 · `zeigeErinnerung`6417 · `reminderOk`6445 ·
+`routinen`4966 · `addRoutine`6231 · `renderRoutinen`6245
 
 **Wochenplan (Plus)**
-`wpPlanen`2410 · `wpLaeuft`2409 → POST `/api/rezept` mit
+`wpPlanen`3160 · `wpLaeuft`3159 → POST `/api/rezept` mit
 `modus:"wochenplan"` → Termine 18:00 in angezeigter Woche +
 konsolidierte Liste über `smartQty`
 
 **Familien-Sync (Plus, E2E)**
-`syncCode`2525 · `syncSchluessel`2532 (PBKDF2 150k, Salt
-`ka-familien-sync-v1`) · `syncVerschluesseln`2549 /
-`syncEntschluesseln`2556 (AES-GCM, IV zufällig, Format `iv.ct` b64) ·
-`syncDaten`2565 (termine/routinen/mitglieder/verbrauch) ·
-`syncUebernehmen`2568 · `syncGeplant`2587 (2,5 s Debounce) ·
-`syncSenden`2592 · `syncAbholen`2613 (Poll 60 s + visibilitychange) ·
-`syncVerbinden`2648 · `syncEinladen`2691 + `syncEinladungsLink`2687
+`syncCode`3276 · `syncSchluessel`3289 (PBKDF2 150k, Salt
+`ka-familien-sync-v1`) · `syncVerschluesseln`3328 /
+`syncEntschluesseln`3337 (AES-GCM, IV zufällig, Format `iv.ct` b64) ·
+`syncDaten`3348 (termine/routinen/mitglieder/verbrauch) ·
+`syncUebernehmen`3352 · `syncGeplant`3389 (2,5 s Debounce) ·
+`syncSenden`3394 · `syncAbholen`3433 (Poll 60 s + visibilitychange) ·
+`syncVerbinden`3471 · `syncEinladen`3514 + `syncEinladungsLink`3510
 (Code im **URL-Fragment** `#sync=`, nie in Server-Logs) ·
-`syncTrennen`2707 · `syncAnzeige`2630
+`syncTrennen`3530 · `syncAnzeige`3453
 
 **Onboarding**
-`OB_FLAG`2748 · `OB_SCHRITTE`2749 · `OB_SAG`2756 · `obZeige`2784
-(liest **Volltext** der Seite) · `obWeiter`2823 / `obZurueck`2828 ·
-`obFertig`2831 (**startet Mikrofon → Berechtigungsdialog**) ·
-`obMitgliedHinzu`2859 · `obMikro`2878 · `obPush`2889 · `obInstall`2901 ·
-`onboardingOeffnen`2814
+`OB_FLAG`3574 · `OB_SCHRITTE`3575 · `OB_SAG`3582 · `obZeige`3619
+(liest **Volltext** der Seite) · `obWeiter`3659 / `obZurueck`3666 ·
+`obFertig`3669 (**startet Mikrofon → Berechtigungsdialog**) ·
+`obMitgliedHinzu`3699 · `obMikro`3718 · `obPush`3729 · `obInstall`3741 ·
+`onboardingOeffnen`3650
 
 **Gerät / Infrastruktur**
-`deviceId`4073 (crypto.getRandomValues, g+32 Hex; Museums-Fallback
-djb2, **kein Math.random**) · `idbOpen`4100 / `idbSet`4108 ·
-`weckerPlan`4117 · `serverSync`4140 · `aktivierePush`4160 ·
-`pruefePushAbo`4206 · `b64ToUint8`4155 · `goTab`2999 ·
-`aktiverTab`4261 · `appBeenden`2732 · `loescheAlles`4309 (DSGVO) ·
-Feedback: `fbOeffnen`4265 / `fbSprechen`4272 / `fbSenden`4282
+`deviceId`5085 (crypto.getRandomValues, g+32 Hex; Museums-Fallback
+djb2, **kein Math.random**) · `idbOpen`5112 / `idbSet`5120 ·
+`weckerPlan`5129 · `serverSync`5152 · `aktivierePush`5172 ·
+`pruefePushAbo`5218 · `b64ToUint8`5167 · `goTab`3844 ·
+`aktiverTab`5273 · `appBeenden`3555 · `loescheAlles`5321 (DSGVO) ·
+Feedback: `fbOeffnen`5277 / `fbSprechen`5284 / `fbSenden`5294
 
 ---
 
@@ -136,7 +136,7 @@ Feedback: `fbOeffnen`4265 / `fbSprechen`4272 / `fbSenden`4282
 
 ---
 
-## 4. Sprachbefehle (Stand FUSION15B, `erkenneKommando`2152)
+## 4. Sprachbefehle (Stand FUSION15B, `erkenneKommando`2850)
 
 | Befehl (Regex-Kern) | Typ |
 |---|---|
@@ -154,7 +154,7 @@ Feedback: `fbOeffnen`4265 / `fbSprechen`4272 / `fbSenden`4282
 | termin … / neuer termin … | `termin` |
 | einkauf … / kaufe … / besorge … | `einkauf` |
 | gehe/wechsle/zeige/öffne <Tab> | `nav` |
-| „weiter"/„überspringen" | kontextsensitiv (`istUeberspringen`2115) |
+| „weiter"/„überspringen" | kontextsensitiv (`istUeberspringen`2762) |
 
 ---
 
@@ -174,10 +174,10 @@ Feedback: `fbOeffnen`4265 / `fbSprechen`4272 / `fbSenden`4282
 **Wichtige Serverfunktionen:** `pruefeTageskontingent`26 (INCR+EXPIRE,
 ausfallsicher) · `kanalVonCode`58/45 (**identisch in rezept.mjs und
 termine.mjs halten!** sha256("ka1|"+CODE), 32 Hex) · `rufeModell`82
-(20-s-Budget) · `wochenplanPrompt`145 · `normalizePlanItem`185 ·
-`verletztAllergen`271 / `verletztDiet`283 (**deterministischer
-Sicherheitsfilter nach der KI**) · `buildPrompt`394 ·
-`normalizeRecipe`496 · `faelligeRefs`/`anzeigeRefs` (wecker.mjs)
+(20-s-Budget) · `wochenplanPrompt`146 · `normalizePlanItem`186 ·
+`verletztAllergen`272 / `verletztDiet`284 (**deterministischer
+Sicherheitsfilter nach der KI**) · `buildPrompt`395 ·
+`normalizeRecipe`497 · `faelligeRefs`/`anzeigeRefs` (wecker.mjs)
 
 **Redis-Schlüssel (Upstash, Frankfurt):** `familie:<device>`
 (Alt-API pro Gerät, termine.mjs) · `wecker:<device>` ·
