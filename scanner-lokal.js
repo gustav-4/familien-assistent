@@ -168,9 +168,7 @@ async function vorbereiten(datei) {
   c.height = Math.round(bild.height * f);
   const ctx = c.getContext("2d", { willReadFrequently: true });
   // 1. Leichter Rauschfilter vor Kontrasterh?hung
-  ctx.filter = "blur(0.5px)";
   ctx.drawImage(bild, 0, 0, c.width, c.height);
-  ctx.filter = "none";
   if (bild.close) bild.close();
   // 2. Graustufen + adaptive Histogramm-Streckung auf 0–255
   const d = ctx.getImageData(0, 0, c.width, c.height);

@@ -973,8 +973,8 @@
       <button class="btn ghost" type="button" data-on-click="vbVoiceAdd()">
         🎤 Artikel per Sprache hinzufügen</button>
       <label class="btn ghost" id="bonScanBtn" for="bonFoto">🧾 Kassenbon scannen</label>
-      <input type="file" id="bonFoto" aria-label="Kassenbon-Foto aufnehmen" accept="image/*" capture="environment"
-        style="position:fixed;top:-9999px;left:-9999px;width:0;height:0;opacity:0;overflow:hidden;" data-on-change="bonFotoGewaehlt(this)">
+      <input type="file" id="bonFoto" aria-label="Kassenbon-Foto aufnehmen" accept="image/*"
+        style="position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;" data-on-change="bonFotoGewaehlt(this)">
       <p class="muted" style="margin:4px 0 0">Foto vom Bon: Die App erkennt
       Verbrauchsgüter und rechnet ihre Reichweite neu. 🔒 Das Foto wird
       <b>nur auf diesem Gerät</b> gelesen und nicht gespeichert.</p>
@@ -1027,8 +1027,8 @@
       <button class="btn" id="terminVoiceBtn" type="button"
               data-on-click="terminVoiceStart()">🎤 Jetzt sprechen</button>
       <label class="btn ghost" id="zettelScanBtn" for="zettelFoto">📷 Schulzettel scannen</label>
-      <input type="file" id="zettelFoto" aria-label="Schulzettel-Foto aufnehmen" accept="image/*" capture="environment"
-             style="position:fixed;top:-9999px;left:-9999px;width:0;height:0;opacity:0;overflow:hidden;" data-on-change="zettelFotoGewaehlt(this)">
+      <input type="file" id="zettelFoto" aria-label="Schulzettel-Foto aufnehmen" accept="image/*"
+             style="position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;" data-on-change="zettelFotoGewaehlt(this)">
       <p class="muted" id="terminVoiceStatus"></p>
       <div id="zettelErgebnis" style="margin-top:6px"></div>
       <button class="btn ghost" id="lauschToggleBtn"
