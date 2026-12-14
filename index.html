@@ -972,9 +972,12 @@
       per Stimme und lernt euren echten Verbrauch mit.</p>
       <button class="btn ghost" type="button" data-on-click="vbVoiceAdd()">
         🎤 Artikel per Sprache hinzufügen</button>
-      <label class="btn ghost" id="bonScanBtn" for="bonFoto">🧾 Kassenbon scannen</label>
+      <div style="position:relative;display:inline-block;">
+      <button class="btn ghost" id="bonScanBtn" type="button">🧾 Kassenbon scannen</button>
       <input type="file" id="bonFoto" aria-label="Kassenbon-Foto aufnehmen" accept="image/*" capture="environment"
-        style="position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;" data-on-change="bonFotoGewaehlt(this)">
+        style="position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;cursor:pointer;"
+        data-on-change="bonFotoGewaehlt(this)">
+    </div>
       <p class="muted" style="margin:4px 0 0">Foto vom Bon: Die App erkennt
       Verbrauchsgüter und rechnet ihre Reichweite neu. 🔒 Das Foto wird
       <b>nur auf diesem Gerät</b> gelesen und nicht gespeichert.</p>
@@ -1026,9 +1029,12 @@
       für Lena, dauert eine Stunde, Mama bringt hin, sehr wichtig"</p>
       <button class="btn" id="terminVoiceBtn" type="button"
               data-on-click="terminVoiceStart()">🎤 Jetzt sprechen</button>
-      <label class="btn ghost" id="zettelScanBtn" for="zettelFoto">📷 Schulzettel scannen</label>
+      <div style="position:relative;display:inline-block;">
+      <button class="btn ghost" id="zettelScanBtn" type="button">📷 Schulzettel scannen</button>
       <input type="file" id="zettelFoto" aria-label="Schulzettel-Foto aufnehmen" accept="image/*" capture="environment"
-             style="position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;" data-on-change="zettelFotoGewaehlt(this)">
+             style="position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;cursor:pointer;"
+             data-on-change="zettelFotoGewaehlt(this)">
+    </div>
       <p class="muted" id="terminVoiceStatus"></p>
       <div id="zettelErgebnis" style="margin-top:6px"></div>
       <button class="btn ghost" id="lauschToggleBtn"
