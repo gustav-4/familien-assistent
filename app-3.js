@@ -973,41 +973,6 @@ function saveTermin() {
   speak(`Termin ${neu.titel} gespeichert.`, true);
 }
 
-// =====================================================================
-// LOKALE SCANNER: Kassenbon -> Verbrauchs-Planer, Schulzettel -> Termine
-// ---------------------------------------------------------------------
-// OCR laeuft vollstaendig auf dem Geraet (scanner-lokal.js, Tesseract).
-// Fotos und erkannter Text verlassen das Geraet nie. Eingetragene Termine
-// und Kaeufe laufen ueber die bestehenden Speicherwege (tSaveAll/vbSave)
-// und damit unveraendert durch den Ende-zu-Ende-verschluesselten
-// Familien-Sync.
-// =====================================================================
-function scanStarten(inputId) {
-  const el = document.getElementById(inputId);
-  if (!el) return;
-  el.value = "";
-  const hatHidden = el.classList.contains("hidden");
-  if (hatHidden) {
-    el.classList.remove("hidden");
-    el.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;overflow:hidden;";
-  }
-  el.click();
-  if (hatHidden) {
-    requestAnimationFrame(() => { el.classList.add("hidden"); el.style.cssText = ""; });
-  }
-}
-function scanStatusText(status, anteil) {
-  const s = String(status || "");
-  const was = /load|initializ/.test(s) ? "Texterkennung wird vorbereitet"
-    : /recogniz/.test(s) ? "Lese Text" : "Arbeite";
-  return "🔍 " + was + " – direkt auf diesem Gerät … " +
-    Math.round((Number(anteil) || 0) * 100) + " %";
-}
-function scanFehlerText(e) {
-  return "❌ Das Foto konnte nicht gelesen werden" +
-    (e && e.message ? " (" + String(e.message).slice(0, 80) + ")" : "") +
-    ". Tipp: gerade von oben, gutes Licht, ganzes Blatt im Bild.";
-}
 function heuteLokalIso() {
   const d = new Date();
   return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") +
@@ -1028,25 +993,6 @@ function rohtextDetails(text) {
   return d;
 }
 
-// ---------- Kassenbon ----------
-async function bonFotoGewaehlt(input) {
-  const datei = input && input.files && input.files[0];
-  const box = document.getElementById("bonErgebnis");
-  if (!datei || !box) return;
-  if (!window.ScannerLokal) {
-    box.textContent = "❌ Der Scanner ist noch nicht geladen – bitte kurz warten.";
-    return;
-  }
-  box.textContent = scanStatusText("load", 0);
-  let text = "";
-  try {
-    text = await window.ScannerLokal.erkenne(datei, { art: "bon",
-      onFortschritt: (s, p) => { box.textContent = scanStatusText(s, p); } });
-  } catch (e) { box.textContent = scanFehlerText(e); return; }
-  const funde = window.ScannerLokal.bonArtikel(text)
-    .filter((f) => VERBRAUCH.some((v) => v.id === f.id));
-  bonVorschau(funde, text, box);
-}
 
 function bonVorschau(funde, text, box) {
   box.innerHTML = "";
@@ -1109,25 +1055,6 @@ function bonUebernehmen(eintraege) {
   return texte;
 }
 
-// ---------- Schulzettel ----------
-async function zettelFotoGewaehlt(input) {
-  const datei = input && input.files && input.files[0];
-  const box = document.getElementById("zettelErgebnis");
-  if (!datei || !box) return;
-  if (!window.ScannerLokal || !window.TerminRegel) {
-    box.textContent = "❌ Der Scanner ist noch nicht geladen – bitte kurz warten.";
-    return;
-  }
-  box.textContent = scanStatusText("load", 0);
-  let text = "";
-  try {
-    text = await window.ScannerLokal.erkenne(datei, { art: "zettel",
-      onFortschritt: (s, p) => { box.textContent = scanStatusText(s, p); } });
-  } catch (e) { box.textContent = scanFehlerText(e); return; }
-  const funde = window.TerminRegel.ausDokument(text, heuteLokalIso(),
-    mitgliederNamen());
-  zettelVorschau(funde, text, box);
-}
 
 /** Vorschlag fuer die Wegzeit: zuletzt genutzte Wegzeit bei gleichem Titel. */
 function wegzeitVorschlag(titel) {
@@ -1626,8 +1553,6 @@ function datenschutzZeilen() {
   return [
     { gruppe: "lokal", titel: "Familie, Allergien, Termine, Einkauf",
       text: "Namen, Alter, Allergien und Ernährungsform deiner Familie, deine Termine, Routinen, Einkaufsliste, Favoriten und Einstellungen werden nur im Speicher dieses Handys abgelegt. Es gibt kein Konto und keine Anmeldung. Wann einzelne Angaben für eine Funktion trotzdem übertragen werden, steht unter „Das verlässt dein Handy“." },
-    { gruppe: "lokal", titel: "Scanner für Kassenbon und Schulzettel",
-      text: "Das Foto wird auf dem Handy per Texterkennung gelesen. Weder das Foto noch der Text werden an einen Server geschickt." },
     { gruppe: "lokal", titel: "Termine per Sprache",
       text: "Das stille Lauschen auf das Stichwort „Termin“ und das Verstehen deines gesprochenen Termins (Datum, Uhrzeit, Person) laufen auf dem Handy nach festen Regeln. Dein Satz wird dafür nicht an einen KI-Dienst geschickt." },
     { gruppe: "lokal", titel: "Datensicherung",

@@ -13,8 +13,7 @@ const AKTIONEN_ERLAUBT = new Set([
   "aktivierePush",
   "ausschlussSpeichern",
   "b2bCodeEinloesen",
-  "bonFotoGewaehlt",
-  "buildShoppingList",
+"buildShoppingList",
   "byeSchliessen",
   "confirmStep",
   "datenschutzToggle",
@@ -67,7 +66,6 @@ const AKTIONEN_ERLAUBT = new Set([
   "vbVoiceCheckoffToggle",
   "wocheWechseln",
   "wpPlanen",
-  "zettelFotoGewaehlt"
 ]);
 function aktionWert(roh, el, ev) {
   const t = roh.trim();

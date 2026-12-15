@@ -1560,8 +1560,8 @@ warte(async () => {
   pruefe("F-023 Jeder Eintrag hat Titel und einen verstaendlichen Text",
     ok && zeilen.length >= 8 && zeilen.every((z) => String(z.titel || "").length > 2 &&
       String(z.text || "").length > 20));
-  pruefe("F-023 'Bleibt auf dem Handy' nennt Allergien, Termine und Scanner",
-    ok && ["Allergien", "Termine", "Scanner"].every((w) =>
+  pruefe("F-023 'Bleibt auf dem Handy' nennt Allergien und Termine",
+    ok && ["Allergien", "Termine"].every((w) =>
       lokal.some((z) => (z.titel + " " + z.text).includes(w))));
   pruefe("F-023 Hinweis zur Spracherkennung des Browsers ist enthalten (ehrlich)",
     ok && zeilen.some((z) => z.gruppe === "hinweis" && /Spracherkennung/.test(z.titel + z.text)));
