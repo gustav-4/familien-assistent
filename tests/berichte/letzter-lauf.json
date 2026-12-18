@@ -1,12 +1,28 @@
 {
-  "zeitpunkt": "2026-11-19T17:41:43.519Z",
-  "version": "FUSION55",
-  "gesamt": 369,
-  "bestanden": 369,
-  "fehlgeschlagen": 0,
+  "zeitpunkt": "2026-12-18T06:03:41.393Z",
+  "version": "FUSION56",
+  "gesamt": 385,
+  "bestanden": 382,
+  "fehlgeschlagen": 3,
   "selbstheilung": {
     "geschlosseneAttrappenLuecken": [],
     "hinweis": "Keine Attrappen-Luecken."
   },
-  "fehler": []
+  "fehler": [
+    {
+      "name": "RT3-03 Verneinung 'das soll nicht auf die liste' darf NICHT als auf_liste erkannt werden",
+      "bestanden": false,
+      "fehlertext": ""
+    },
+    {
+      "name": "RT3-04 Mehrere Floskeln hintereinander: 'bitte noch milch' ergibt nur den Artikel 'milch'",
+      "bestanden": false,
+      "fehlertext": ""
+    },
+    {
+      "name": "RT3-05 Dezimalzahl in unbekannter Einheit wird deutsch mit Komma gesprochen: '0,3 Prise Salz'",
+      "bestanden": false,
+      "fehlertext": ""
+    }
+  ]
 }
