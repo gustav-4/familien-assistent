@@ -1,9 +1,25 @@
 {
-  "zeitpunkt": "2026-11-20T08:29:59.761Z",
-  "modell": "claude-sonnet-4-6",
-  "erzeugteTestfaelle": 8,
-  "bestanden": 377,
-  "verdachtsfaelle": [],
+  "zeitpunkt": "2026-12-18T06:03:41.398Z",
+  "modell": "claude-sonnet-4-6 + claude-fable-5",
+  "erzeugteTestfaelle": 16,
+  "bestanden": 382,
+  "verdachtsfaelle": [
+    {
+      "name": "RT3-03 Verneinung 'das soll nicht auf die liste' darf NICHT als auf_liste erkannt werden",
+      "bestanden": false,
+      "fehlertext": ""
+    },
+    {
+      "name": "RT3-04 Mehrere Floskeln hintereinander: 'bitte noch milch' ergibt nur den Artikel 'milch'",
+      "bestanden": false,
+      "fehlertext": ""
+    },
+    {
+      "name": "RT3-05 Dezimalzahl in unbekannter Einheit wird deutsch mit Komma gesprochen: '0,3 Prise Salz'",
+      "bestanden": false,
+      "fehlertext": ""
+    }
+  ],
   "bestandsfehler": [],
   "stoerung": ""
 }
