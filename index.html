@@ -373,9 +373,7 @@
 </script>
   <!-- Privacy-friendly analytics by Plausible -->
   <script async src="https://plausible.io/js/pa-VriycRrmKSXT0qS7Q9nIY.js"></script>
-  <script>
-    if(typeof window!=="undefined"){window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};plausible.init()}
-  </script>
+  <script src="analytics.js"></script>
 </head>
 <body>
 <div id="gvChip" data-on-click="gvToggle()" title="Sprachsteuerung an/aus">🎤 starte …</div>
@@ -1163,7 +1161,7 @@
 </main>
 
 <nav>
-  <button id="nav-geschenk" onclick="location.href='geschenk.html'" style="color:#c4704b;font-weight:800;font-size:.8rem;">🎁 Geschenk</button>
+  <a href="geschenk.html" id="nav-geschenk" style="color:#c4704b;font-weight:800;font-size:.8rem;text-decoration:none;cursor:pointer;">🎁 Geschenk</a>
   <button id="nav-heute" data-on-click="goTab('heute')">📍 Heute</button>
   <button id="nav-familie" class="active" data-on-click="goTab('familie')">👨‍👩‍👧 Familie</button>
   <button id="nav-rezepte" data-on-click="goTab('rezepte')">📖 Rezepte</button>
