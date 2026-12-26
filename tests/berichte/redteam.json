@@ -1,9 +1,10 @@
 {
-  "zeitpunkt": "2026-11-20T08:29:59.761Z",
-  "modell": "claude-sonnet-4-6",
-  "erzeugteTestfaelle": 8,
-  "bestanden": 377,
+  "zeitpunkt": "2026-12-26T06:51:23.696Z",
+  "modell": "claude-fable-5",
+  "erzeugteTestfaelle": 0,
+  "bestanden": 0,
   "verdachtsfaelle": [],
   "bestandsfehler": [],
-  "stoerung": ""
+  "stoerung": "Red-Team-Aufruf fehlgeschlagen: HTTP 400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_i",
+  "hinweis": "Das Pruef-Modell war nicht erreichbar - der Angriffslauf fiel aus. Die uebrigen Pruefungen sind trotzdem gelaufen."
 }
